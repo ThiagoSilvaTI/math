@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Atendente | Conecta&Saúde</title>
+  <link rel="stylesheet" href="css/inicio.css">
+  <style>
+    .dashboard-container {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .dashboard {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 1000px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+    
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 20px;
+    }
+    
+    .dashboard-header h1 {
+      color: #333;
+      margin: 0;
+      font-size: 1.8em;
+    }
+    
+    .user-info {
+      text-align: right;
+    }
+    
+    .user-info p {
+      margin: 5px 0;
+      color: #666;
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.1em;
+    }
+    
+    .card .value {
+      font-size: 2.5em;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    
+    .card .description {
+      font-size: 0.9em;
+      opacity: 0.9;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: #667eea;
+      color: white;
+      flex: 1;
+    }
+    
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      flex: 1;
+    }
+    
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+    
+    .queue-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    
+    .queue-section h2 {
+      color: #333;
+      margin-top: 0;
+    }
+    
+    .queue-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-left: 4px solid #667eea;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .queue-ticket {
+      font-size: 2em;
+      font-weight: bold;
+      color: #667eea;
+    }
+    
+    .queue-info {
+      flex: 1;
+      margin-left: 20px;
+    }
+    
+    .queue-patient {
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .queue-service {
+      color: #666;
+      font-size: 0.9em;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    
+    .modal-close {
+      float: right;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #999;
+    }
+    
+    .modal-close:hover {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <div>
+          <h1>👨‍⚕️ Dashboard Atendente</h1>
+          <p>Conecta&Saúde - Gerenciamento de Atendimento</p>
+        </div>
+        <div class="user-info">
+          <p><strong id="userName">Loading...</strong></p>
+          <p id="userRole">Atendente</p>
+          <button class="btn btn-secondary" onclick="logout()">Sair</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3>🎟️ Próximo a Chamar</h3>
+          <div class="value" id="nextTicket">-</div>
+          <div class="description">Paciente esperando</div>
+          <button class="btn btn-primary" onclick="callNext()">Chamar Próximo</button>
+        </div>
+
+        <div class="card">
+          <h3>💉 Vacinas Disponíveis</h3>
+          <div class="value" id="vaccineCount">-</div>
+          <div class="description">Tipos em estoque</div>
+          <button class="btn btn-primary" onclick="openVaccinesModal()">Ver Lista</button>
+        </div>
+
+        <div class="card">
+          <h3>👨‍⚕️ Médicos Online</h3>
+          <div class="value" id="doctorCount">-</div>
+          <div class="description">Profissionais disponíveis</div>
+          <button class="btn btn-primary" onclick="openStaffModal('medico')">Ver Médicos</button>
+        </div>
+
+        <div class="card">
+          <h3>👩‍⚕️ Enfermeiros Online</h3>
+          <div class="value" id="nurseCount">-</div>
+          <div class="description">Profissionais disponíveis</div>
+          <button class="btn btn-primary" onclick="openStaffModal('enfermeiro')">Ver Enfermeiros</button>
+        </div>
+
+        <div class="card">
+          <h3>⏱️ Tempo de Espera</h3>
+          <div class="value" id="waitTime">-</div>
+          <div class="description">Média estimada</div>
+        </div>
+
+        <div class="card">
+          <h3>📊 Fila Ativa</h3>
+          <div class="value" id="queueCount">-</div>
+          <div class="description">Pacientes aguardando</div>
+        </div>
+      </div>
+
+      <div class="queue-section">
+        <h2>📋 Próximos na Fila</h2>
+        <div id="queueList">Carregando fila...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Vacinas -->
+  <div id="vaccinesModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeVaccinesModal()">&times;</span>
+      <h2>💉 Vacinas Disponíveis</h2>
+      <div id="vaccinesList"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Profissionais -->
+  <div id="staffModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeStaffModal()">&times;</span>
+      <h2 id="staffTitle">Profissionais</h2>
+      <div id="staffList"></div>
+    </div>
+  </div>
+
+  <script src="js/token.js"></script>
+  <script>
+    let authToken = null;
+    let currentUser = null;
+
+    async function init() {
+      const token = ConectaAuth.getToken();
+      if (!token) {
+        window.location.href = 'login-atendente.html';
+        return;
+      }
+      authToken = token;
+      
+      try {
+        const response = await fetch('/api/users/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.error);
+        
+        currentUser = result.data;
+        document.getElementById('userName').textContent = currentUser.name;
+        
+        await loadDashboard();
+      } catch (error) {
+        console.error('Erro:', error);
+        logout();
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        // Carregar estatísticas
+        const statsRes = await fetch('/api/queues/estimate', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const stats = await statsRes.json();
+        if (stats.success) {
+          document.getElementById('waitTime').textContent = stats.data.estimated_wait_minutes + ' min';
+        }
+
+        // Carregar fila
+        const queueRes = await fetch('/api/queues', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const queue = await queueRes.json();
+        if (queue.success) {
+          document.getElementById('queueCount').textContent = queue.data.items.length;
+          loadQueue(queue.data.items);
+        }
+
+        // Carregar profissionais
+        const staffRes = await fetch('/api/staff/available', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const staff = await staffRes.json();
+        if (staff.success) {
+          document.getElementById('doctorCount').textContent = staff.data.medicos.length;
+          document.getElementById('nurseCount').textContent = staff.data.enfermeiros.length;
+        }
+
+        // Carregar vacinas
+        const vaccRes = await fetch('/api/vaccines/summary', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const vacc = await vaccRes.json();
+        if (vacc.success) {
+          document.getElementById('vaccineCount').textContent = vacc.data.vaccine_types;
+        }
+      } catch (error) {
+        console.error('Erro ao carregar dashboard:', error);
+      }
+    }
+
+    function loadQueue(items) {
+      const list = document.getElementById('queueList');
+      if (items.length === 0) {
+        list.innerHTML = '<p>Nenhum paciente aguardando</p>';
+        document.getElementById('nextTicket').textContent = '—';
+        return;
+      }
+
+      const next = items[0];
+      document.getElementById('nextTicket').textContent = next.ticket;
+
+      list.innerHTML = items.slice(0, 5).map(item => `
+        <div class="queue-item">
+          <div class="queue-ticket">${item.ticket}</div>
+          <div class="queue-info">
+            <div class="queue-patient">${item.patient_name}</div>
+            <div class="queue-service">${item.service_type}</div>
+          </div>
+          <div>${item.estimated_wait_minutes} min</div>
+        </div>
+      `).join('');
+    }
+
+    async function callNext() {
+      try {
+        const response = await fetch('/api/queues/call-next', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const result = await response.json();
+        if (result.success) {
+          alert(`Chamando: ${result.data.ticket} - ${result.data.patient_name}`);
+          loadDashboard();
+        } else {
+          alert(result.error);
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    }
+
+    async function openVaccinesModal() {
+      try {
+        const response = await fetch('/api/vaccines/available', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const result = await response.json();
+        if (result.success) {
+          const html = result.data.items.map(v => `
+            <div style="padding: 10px; border-bottom: 1px solid #eee;">
+              <strong>${v.name}</strong>
+              <p style="margin: 5px 0; color: #666;">Disponíveis: ${v.quantity} doses</p>
+            </div>
+          `).join('');
+          document.getElementById('vaccinesList').innerHTML = html || 'Nenhuma vacina disponível';
+          document.getElementById('vaccinesModal').classList.add('active');
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    }
+
+    function closeVaccinesModal() {
+      document.getElementById('vaccinesModal').classList.remove('active');
+    }
+
+    async function openStaffModal(role) {
+      try {
+        const response = await fetch('/api/staff/available', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const result = await response.json();
+        if (result.success) {
+          const list = role === 'medico' ? result.data.medicos : result.data.enfermeiros;
+          const title = role === 'medico' ? '👨‍⚕️ Médicos' : '👩‍⚕️ Enfermeiros';
+          document.getElementById('staffTitle').textContent = title;
+          const html = list.map(p => `
+            <div style="padding: 10px; border-bottom: 1px solid #eee;">
+              <strong>${p.name}</strong>
+              <p style="margin: 5px 0; color: #666;">${p.specialty || 'Geral'} • ${p.position}</p>
+            </div>
+          `).join('');
+          document.getElementById('staffList').innerHTML = html || 'Nenhum profissional disponível';
+          document.getElementById('staffModal').classList.add('active');
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    }
+
+    function closeStaffModal() {
+      document.getElementById('staffModal').classList.remove('active');
+    }
+
+    function logout() {
+      ConectaAuth.clear();
+      window.location.href = 'login-atendente.html';
+    }
+
+    // Atualizar a cada 10 segundos
+    setInterval(loadDashboard, 10000);
+    
+    init();
+  </script>
+</body>
+</html>

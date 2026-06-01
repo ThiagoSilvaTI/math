@@ -1,0 +1,200 @@
+:root {
+  --blue-900: #1f4f8f;
+  --blue-700: #2f6fbe;
+  --blue-100: #edf4fc;
+  --green: #1f8a57;
+  --red: #c0392b;
+  --muted: #5f6f86;
+  --line: #d7e3f2;
+  --shadow: 0 18px 40px rgba(36, 79, 142, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1b2b44;
+  background: linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+}
+
+.layout {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.user-chip {
+  margin-left: auto;
+  text-align: right;
+}
+
+.user-chip strong {
+  display: block;
+}
+
+.user-chip span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel h1 {
+  margin: 0 0 8px;
+  color: var(--blue-900);
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card {
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.card.highlight {
+  border-color: #9ec0ea;
+  background: linear-gradient(180deg, #fff 0%, var(--blue-100) 100%);
+}
+
+.card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.card strong {
+  display: block;
+  font-size: 28px;
+  color: var(--blue-900);
+  margin-bottom: 12px;
+}
+
+.card small {
+  color: var(--muted);
+}
+
+.card.wide {
+  margin-bottom: 16px;
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 12px;
+  color: var(--blue-900);
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  color: #243652;
+}
+
+.list li + li {
+  margin-top: 6px;
+}
+
+.vaccines-list {
+  list-style: none;
+  padding: 0;
+}
+
+.vaccines-list li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--blue-100);
+  margin-bottom: 8px;
+}
+
+.availability-card strong {
+  font-size: 32px;
+}
+
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.secondary-button {
+  background: #fff;
+  color: var(--blue-900);
+  border: 1px solid var(--line);
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.message.success {
+  color: var(--green);
+}
+
+.message.error {
+  color: var(--red);
+}

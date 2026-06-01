@@ -1,0 +1,38 @@
+### Saúde da API
+GET http://127.0.0.1:3000/api/health
+
+### Login
+POST http://127.0.0.1:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "document": "12345678900",
+  "password": "123456"
+}
+
+### Cadastro cliente
+POST http://127.0.0.1:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Novo Cliente",
+  "document": "98765432100",
+  "password": "senha123"
+}
+
+### Resumo operacional (atendente)
+GET http://127.0.0.1:3000/api/reports/overview
+Authorization: Bearer {{token}}
+
+### Chamar próxima senha
+POST http://127.0.0.1:3000/api/queues/call-next
+Authorization: Bearer {{token}}
+
+### Cliente — pedir senha
+POST http://127.0.0.1:3000/api/queues/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "service_type": "Vacinação"
+}

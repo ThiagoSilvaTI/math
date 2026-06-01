@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Enfermeiro | Conecta&Saúde</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      color: #333;
+      font-size: 1.6em;
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .user-info p {
+      color: #666;
+      font-size: 0.9em;
+      margin: 5px 0;
+    }
+
+    .status-toggle {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .toggle-btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-btn.available {
+      background: #4caf50;
+      color: white;
+    }
+
+    .toggle-btn.unavailable {
+      background: #f44336;
+      color: white;
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .main {
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section h2 {
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #667eea;
+    }
+
+    .vaccine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .vaccine-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .vaccine-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .vaccine-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .vaccine-name {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .vaccine-info {
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .vaccine-info p {
+      margin: 8px 0;
+      font-size: 0.95em;
+    }
+
+    .vaccine-info strong {
+      display: block;
+      font-size: 1.8em;
+      margin: 10px 0;
+    }
+
+    .vaccine-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9em;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-primary:hover {
+      background: #f0f0f0;
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .summary-card h3 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .summary-card p {
+      font-size: 0.95em;
+      opacity: 0.9;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 0.95em;
+    }
+
+    .message.info {
+      background: #e3f2fd;
+      color: #1565c0;
+      border-left: 4px solid #1565c0;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      margin-left: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .logout-btn {
+      padding: 8px 15px;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background: #ff5252;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .empty-state p {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>👩‍⚕️ Dashboard Enfermeiro</h1>
+        <p>Conecta&Saúde - Gestão de Vacinas</p>
+      </div>
+      <div class="user-info">
+        <p><strong id="userName">Loading...</strong></p>
+        <p id="userCOREN"></p>
+        <div class="status-toggle">
+          <span>Status:</span>
+          <button class="toggle-btn available" id="availabilityBtn" onclick="toggleAvailability()">✓ Disponível</button>
+        </div>
+        <button class="logout-btn" onclick="logout()">Sair</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div id="message"></div>
+
+      <!-- Seção de Resumo -->
+      <div class="section">
+        <h2>📊 Resumo de Vacinas</h2>
+        <div class="summary-card">
+          <h3 id="vaccineCount">-</h3>
+          <p>Tipos de vacinas em estoque</p>
+        </div>
+      </div>
+
+      <!-- Seção de Vacinas -->
+      <div class="section">
+        <h2>💉 Vacinas Disponíveis</h2>
+        <div id="vaccinesContainer">Carregando vacinas...</div>
+      </div>
+
+      <!-- Seção de Ações -->
+      <div class="section">
+        <button class="btn btn-secondary" onclick="refreshData()" style="width: auto;">🔄 Atualizar Lista</button>
+        <button class="btn btn-secondary" onclick="alert('Funcionalidade em desenvolvimento')" style="width: auto; margin-left: 10px;">📋 Histórico de Aplicações</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/token.js"></script>
+  <script>
+    let authToken = null;
+    let currentUser = null;
+    let isAvailable = true;
+    let vaccinesData = [];
+
+    async function init() {
+      const token = ConectaAuth.getToken();
+      if (!token) {
+        window.location.href = 'login-profissional.html';
+        return;
+      }
+      authToken = token;
+
+      try {
+        // Carregar dados do usuário
+        const userRes = await fetch('/api/users/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const userResult = await userRes.json();
+        if (!userResult.success) throw new Error(userResult.error);
+
+        currentUser = userResult.data;
+        isAvailable = currentUser.available === 1;
+
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userCOREN').textContent = `COREN: ${currentUser.council_number || 'N/A'}`;
+        
+        updateAvailabilityButton();
+
+        // Carregar vacinas
+        await loadVaccines();
+
+        // Atualizar a cada 30 segundos
+        setInterval(loadVaccines, 30000);
+      } catch (error) {
+        console.error('Erro:', error);
+        logout();
+      }
+    }
+
+    async function loadVaccines() {
+      try {
+        const response = await fetch('/api/vaccines', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          vaccinesData = result.data.items;
+
+          if (vaccinesData.length === 0) {
+            document.getElementById('vaccinesContainer').innerHTML = `
+              <div class="empty-state">
+                <p>📭 Nenhuma vacina cadastrada no sistema</p>
+              </div>
+            `;
+            return;
+          }
+
+          document.getElementById('vaccineCount').textContent = vaccinesData.length;
+
+          const html = vaccinesData.map((vaccine, idx) => `
+            <div class="vaccine-card" style="animation: slideIn 0.5s ease ${idx * 0.1}s both;">
+              <div class="vaccine-icon">💉</div>
+              <div class="vaccine-name">${vaccine.name}</div>
+              <div class="vaccine-info">
+                <p>Dose em Estoque</p>
+                <strong>${vaccine.quantity}</strong>
+                <p>Mínimo: ${vaccine.minimum_stock}</p>
+              </div>
+              <div class="vaccine-info">
+                <p>Lote: ${vaccine.lot}</p>
+                <p>Vence: ${new Date(vaccine.expiration_date).toLocaleDateString('pt-BR')}</p>
+              </div>
+              <div style="background: ${vaccine.below_minimum ? '#ff6b6b' : '#4caf50'}; padding: 10px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+                ${vaccine.below_minimum ? '⚠️ ESTOQUE BAIXO' : '✓ OK'}
+              </div>
+              <div class="vaccine-actions">
+                <button class="btn btn-primary" onclick="recordApplication('${vaccine.name}', ${vaccine.id})">Aplicar Vacina</button>
+              </div>
+            </div>
+          `).join('');
+
+          document.getElementById('vaccinesContainer').innerHTML = html;
+
+          // Adicionar animação CSS
+          if (!document.getElementById('animations')) {
+            const style = document.createElement('style');
+            style.id = 'animations';
+            style.textContent = `
+              @keyframes slideIn {
+                from {
+                  opacity: 0;
+                  transform: translateY(20px);
+                }
+                to {
+                  opacity: 1;
+                  transform: translateY(0);
+                }
+              }
+            `;
+            document.head.appendChild(style);
+          }
+        }
+      } catch (error) {
+        console.error('Erro ao carregar vacinas:', error);
+        document.getElementById('vaccinesContainer').innerHTML = '<p style="color: #f44336;">Erro ao carregar vacinas</p>';
+      }
+    }
+
+    async function toggleAvailability() {
+      try {
+        isAvailable = !isAvailable;
+        
+        const response = await fetch('/api/users/me/availability', {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${authToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ available: isAvailable })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          currentUser.available = isAvailable ? 1 : 0;
+          updateAvailabilityButton();
+          const msg = isAvailable ? '✓ Você está disponível' : '✗ Você está indisponível';
+          showMessage(msg, 'success');
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+        isAvailable = !isAvailable;
+        updateAvailabilityButton();
+      }
+    }
+
+    function updateAvailabilityButton() {
+      const btn = document.getElementById('availabilityBtn');
+      
+      if (isAvailable) {
+        btn.className = 'toggle-btn available';
+        btn.textContent = '✓ Disponível';
+      } else {
+        btn.className = 'toggle-btn unavailable';
+        btn.textContent = '✗ Indisponível';
+      }
+    }
+
+    function showMessage(message, type = 'info') {
+      const msgDiv = document.getElementById('message');
+      msgDiv.textContent = message;
+      msgDiv.className = `message ${type}`;
+      setTimeout(() => msgDiv.textContent = '', 5000);
+    }
+
+    function recordApplication(vaccineName, vaccineId) {
+      showMessage(`✓ Aplicação de ${vaccineName} registrada!`, 'success');
+      // Em produção: chamar API para registrar a aplicação
+    }
+
+    function refreshData() {
+      loadVaccines();
+      showMessage('✓ Lista atualizada', 'success');
+    }
+
+    function logout() {
+      ConectaAuth.clear();
+      window.location.href = 'login-profissional.html';
+    }
+
+    init();
+  </script>
+</body>
+</html>

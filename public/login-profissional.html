@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Profissional | Conecta&Saúde</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+      padding: 40px;
+    }
+
+    .role-selector {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .role-selector p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .role-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .role-btn {
+      padding: 10px 15px;
+      border: 2px solid #e0e0e0;
+      background: white;
+      color: #666;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .role-btn.active {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+      color: #333;
+      font-size: 1.8em;
+      margin-bottom: 5px;
+    }
+
+    .login-header p {
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 0.95em;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #c62828;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .message.info {
+      background: #e3f2fd;
+      color: #1565c0;
+      border-left: 4px solid #1565c0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .step-indicator {
+      text-align: center;
+      color: #999;
+      font-size: 0.9em;
+      margin-bottom: 20px;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    .code-input {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .code-digit {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 0;
+    }
+
+    .code-digit:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      outline: none;
+    }
+
+    .resend-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .resend-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+
+    .resend-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="role-selector">
+      <p>Selecione seu perfil profissional:</p>
+      <div class="role-buttons">
+        <button class="role-btn active" data-role="medico" onclick="selectRole('medico')">👨‍⚕️ Médico</button>
+        <button class="role-btn" data-role="enfermeiro" onclick="selectRole('enfermeiro')">👩‍⚕️ Enfermeiro</button>
+      </div>
+    </div>
+
+    <div class="login-header">
+      <h1 id="roleTitle">🏥 Conecta&Saúde</h1>
+      <p id="roleDesc">Portal de Médicos</p>
+    </div>
+
+    <!-- Passo 1: Credenciais -->
+    <div id="step1">
+      <div class="step-indicator">Passo 1 de 2: Verificação de Identidade</div>
+      
+      <div id="message"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="document">CPF</label>
+          <input 
+            type="text" 
+            id="document" 
+            placeholder="123.456.789-00" 
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="Digite sua senha" 
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Verificar Identidade</button>
+      </form>
+
+      <div class="link">
+        <a href="inicio.html">← Voltar à página inicial</a>
+      </div>
+    </div>
+
+    <!-- Passo 2: Verificação SMS -->
+    <div id="step2" class="hidden">
+      <div class="step-indicator">Passo 2 de 2: Verificação por SMS</div>
+      
+      <div id="message2"></div>
+
+      <div style="text-align: center; margin-bottom: 20px; color: #666;">
+        <p>Código de verificação enviado para:</p>
+        <p id="phoneDisplay" style="font-weight: bold; font-size: 1.1em;"></p>
+      </div>
+
+      <div class="form-group">
+        <label>Digite o código de 6 dígitos</label>
+        <div class="code-input" id="codeInputs"></div>
+        <input type="hidden" id="verificationCode">
+      </div>
+
+      <button class="btn btn-primary" onclick="handleVerification()">Verificar</button>
+      
+      <div class="resend-link">
+        <a href="#" onclick="resendCode(event)">Reenviar código</a>
+      </div>
+
+      <div class="link">
+        <a href="#" onclick="goBack(event)">← Voltar</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/token.js"></script>
+  <script>
+    let selectedRole = 'medico';
+    let loginData = null;
+
+    function selectRole(role) {
+      selectedRole = role;
+      const buttons = document.querySelectorAll('.role-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const title = role === 'medico' ? '👨‍⚕️ Médico' : '👩‍⚕️ Enfermeiro';
+      const desc = role === 'medico' ? 'Portal de Médicos' : 'Portal de Enfermeiros';
+      document.getElementById('roleTitle').textContent = title;
+      document.getElementById('roleDesc').textContent = desc;
+    }
+
+    function showMessage(message, type = 'info', step = 1) {
+      const msgDiv = document.getElementById(`message${step === 2 ? '2' : ''}`);
+      msgDiv.textContent = message;
+      msgDiv.className = `message ${type}`;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      
+      const cpf = document.getElementById('document').value.replace(/\D/g, '');
+      const password = document.getElementById('password').value;
+
+      if (cpf.length < 11) {
+        showMessage('CPF deve conter 11 dígitos válidos', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Senha deve ter pelo menos 6 caracteres', 'error');
+        return;
+      }
+
+      try {
+        showMessage('Autenticando...', 'info');
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ document: cpf, password })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.error || 'Erro ao fazer login', 'error');
+          return;
+        }
+
+        const { requiresVerification, user } = result.data;
+
+        if (requiresVerification && ["medico", "enfermeiro"].includes(user.role)) {
+          if (user.role !== selectedRole) {
+            showMessage(`Este usuário é cadastrado como ${user.role}. Selecione o perfil correto.`, 'error');
+            return;
+          }
+          // Exigir verificação SMS
+          loginData = { user, document: cpf, password };
+          await sendVerificationCode();
+        } else {
+          showMessage('Acesso negado para este perfil', 'error');
+        }
+      } catch (error) {
+        showMessage('Erro de conexão: ' + error.message, 'error');
+      }
+    }
+
+    async function sendVerificationCode() {
+      try {
+        const response = await fetch('/api/auth/send-verification-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: loginData.user.id,
+            document: loginData.document
+          })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.error, 'error');
+          return;
+        }
+
+        // Mostrar tela de verificação
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+        document.getElementById('phoneDisplay').textContent = loginData.user.phone;
+        
+        showMessage('Código enviado com sucesso! Verifique seu SMS.', 'success', 2);
+        createCodeInputs();
+      } catch (error) {
+        showMessage('Erro ao enviar código: ' + error.message, 'error');
+      }
+    }
+
+    function createCodeInputs() {
+      const container = document.getElementById('codeInputs');
+      container.innerHTML = '';
+      
+      for (let i = 0; i < 6; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = '1';
+        input.className = 'code-digit';
+        input.inputMode = 'numeric';
+        input.onkeyup = (e) => {
+          if (e.key === 'Backspace') {
+            input.value = '';
+            if (i > 0) document.querySelectorAll('.code-digit')[i - 1].focus();
+          } else if (/\d/.test(input.value)) {
+            if (i < 5) document.querySelectorAll('.code-digit')[i + 1].focus();
+          }
+        };
+        input.onpaste = (e) => {
+          const paste = e.clipboardData.getData('text');
+          if (/^\d{6}$/.test(paste)) {
+            paste.split('').forEach((char, idx) => {
+              document.querySelectorAll('.code-digit')[idx].value = char;
+            });
+            document.querySelectorAll('.code-digit')[5].focus();
+          }
+        };
+        container.appendChild(input);
+      }
+      
+      document.querySelectorAll('.code-digit')[0].focus();
+    }
+
+    async function handleVerification() {
+      const digits = Array.from(document.querySelectorAll('.code-digit')).map(d => d.value);
+      const code = digits.join('');
+
+      if (code.length !== 6) {
+        showMessage('Por favor, digite todos os 6 dígitos', 'error', 2);
+        return;
+      }
+
+      try {
+        showMessage('Verificando código...', 'info', 2);
+        const response = await fetch('/api/auth/verify-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: loginData.user.id,
+            code: code
+          })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.error || 'Código inválido', 'error', 2);
+          createCodeInputs();
+          return;
+        }
+
+        // Sucesso!
+        showMessage('Verificação bem-sucedida! Redirecionando...', 'success', 2);
+        ConectaAuth.save(result.data.token, result.data.user);
+        
+        const dashboard = selectedRole === 'medico' ? 'painel-medico.html' : 'painel-enfermeiro.html';
+        setTimeout(() => {
+          window.location.href = dashboard;
+        }, 1500);
+      } catch (error) {
+        showMessage('Erro na verificação: ' + error.message, 'error', 2);
+      }
+    }
+
+    async function resendCode(e) {
+      e.preventDefault();
+      try {
+        const response = await fetch('/api/auth/resend-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: loginData.user.id })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          showMessage('Código reenviado! Verifique seu SMS.', 'success', 2);
+          createCodeInputs();
+        } else {
+          showMessage(result.error, 'error', 2);
+        }
+      } catch (error) {
+        showMessage('Erro ao reenviar: ' + error.message, 'error', 2);
+      }
+    }
+
+    function goBack(e) {
+      e.preventDefault();
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step1').classList.remove('hidden');
+      document.getElementById('message').textContent = '';
+    }
+  </script>
+</body>
+</html>

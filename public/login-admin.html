@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin - Conecta&Saúde</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo h1 {
+      color: #667eea;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .logo p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #999;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-danger {
+      background: #fee;
+      color: #c33;
+      border: 1px solid #fcc;
+    }
+
+    .alert-success {
+      background: #efe;
+      color: #3c3;
+      border: 1px solid #cfc;
+    }
+
+    .alert-warning {
+      background: #ffe;
+      color: #cc3;
+      border: 1px solid #ffc;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: #667eea;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f0f0f0;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .step-info {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .phone-display {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 20px;
+    }
+
+    .code-input-container {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .code-input {
+      padding: 0;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .code-input[data-digit] {
+      width: 50px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>👨‍💼 Admin</h1>
+      <p>Conecta&Saúde</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" onclick="switchTab('verify')">Verificação</button>
+    </div>
+
+    <!-- Tab Login -->
+    <div id="login" class="tab-content active">
+      <div class="step-info">
+        <div class="step-title">🔐 Login de Administrador</div>
+        <p>Use seu número de telefone para acessar o painel de administração.</p>
+      </div>
+
+      <div id="loginAlert"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="phone">Telefone (admin)</label>
+          <input type="tel" id="phone" name="phone" placeholder="(55) 98984-673820" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" placeholder="Sua senha" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Entrar
+        </button>
+
+        <div class="loading" id="loginLoading">
+          <div class="spinner"></div>
+          <p>Processando...</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tab Verificação -->
+    <div id="verify" class="tab-content">
+      <div class="step-info">
+        <div class="step-title">📱 Verificação de Código</div>
+        <p>Um código foi enviado para seu telefone. Digite os 6 dígitos abaixo.</p>
+      </div>
+
+      <div id="verifyAlert"></div>
+
+      <div class="phone-display" id="verifyPhone"></div>
+
+      <div class="code-input-container" id="codeInputs"></div>
+
+      <button class="btn btn-primary" onclick="verifyCode()">
+        <i class="fas fa-check"></i> Verificar
+      </button>
+
+      <button class="btn btn-secondary" onclick="resendCode()">
+        <i class="fas fa-redo"></i> Reenviar código
+      </button>
+
+      <div class="loading" id="verifyLoading">
+        <div class="spinner"></div>
+        <p>Verificando...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/token.js"></script>
+  <script>
+    const ADMIN_PHONE = '5598984673820';
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const password = document.getElementById('password').value;
+      const alertDiv = document.getElementById('loginAlert');
+      const loading = document.getElementById('loginLoading');
+
+      if (phone !== ADMIN_PHONE) {
+        showAlert(alertDiv, 'Número de admin inválido', 'danger');
+        return;
+      }
+
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch('/api/auth/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showAlert(alertDiv, data.error || 'Erro ao fazer login', 'danger');
+          loading.style.display = 'none';
+          return;
+        }
+
+        const payload = data.data || data;
+        if (payload.requiresVerification) {
+          sessionStorage.setItem('adminUserId', payload.user.id);
+          sessionStorage.setItem('adminPhone', payload.user.phone);
+          showAlert(alertDiv, 'Código enviado! Verifique o console do servidor (SMS simulado).', 'success');
+          
+          document.getElementById('verifyPhone').textContent = payload.phone_masked || maskPhone(payload.user.phone);
+          createCodeInputs();
+          setTimeout(() => switchTab('verify'), 1500);
+        }
+      } catch (error) {
+        showAlert(alertDiv, 'Erro na conexão: ' + error.message, 'danger');
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    function createCodeInputs() {
+      const container = document.getElementById('codeInputs');
+      container.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = '1';
+        input.class = 'code-input';
+        input.pattern = '[0-9]';
+        input.onkeyup = (e) => moveToNext(e, i);
+        input.onkeydown = (e) => handleKeyDown(e, i);
+        container.appendChild(input);
+      }
+      container.querySelector('input').focus();
+    }
+
+    function moveToNext(e, index) {
+      if (!/^[0-9]$/.test(e.target.value)) {
+        e.target.value = '';
+        return;
+      }
+      const inputs = document.querySelectorAll('.code-input-container input');
+      if (index < 5) inputs[index + 1].focus();
+    }
+
+    function handleKeyDown(e, index) {
+      if (e.key === 'Backspace' && !e.target.value && index > 0) {
+        const inputs = document.querySelectorAll('.code-input-container input');
+        inputs[index - 1].focus();
+      }
+    }
+
+    async function verifyCode() {
+      const userId = sessionStorage.getItem('adminUserId');
+      const inputs = document.querySelectorAll('.code-input-container input');
+      const code = Array.from(inputs).map(i => i.value).join('');
+      const alertDiv = document.getElementById('verifyAlert');
+      const loading = document.getElementById('verifyLoading');
+
+      if (code.length !== 6) {
+        showAlert(alertDiv, 'Digite todos os 6 dígitos', 'warning');
+        return;
+      }
+
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch('/api/auth/admin-verify-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: userId, code })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showAlert(alertDiv, data.error || 'Código inválido', 'danger');
+          loading.style.display = 'none';
+          return;
+        }
+
+        const ok = data.data || data;
+        ConectaAuth.save(ok.token, ok.user);
+        showAlert(alertDiv, 'Login realizado com sucesso!', 'success');
+        setTimeout(() => window.location.href = '/painel-admin.html', 1500);
+      } catch (error) {
+        showAlert(alertDiv, 'Erro: ' + error.message, 'danger');
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    async function resendCode() {
+      const userId = sessionStorage.getItem('adminUserId');
+      const alertDiv = document.getElementById('verifyAlert');
+
+      try {
+        const response = await fetch('/api/auth/admin-resend-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: userId })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showAlert(alertDiv, data.error || 'Erro ao reenviar', 'danger');
+          return;
+        }
+
+        showAlert(alertDiv, 'Novo código enviado!', 'success');
+        document.querySelectorAll('.code-input').forEach(input => input.value = '');
+        document.querySelector('.code-input-container input').focus();
+      } catch (error) {
+        showAlert(alertDiv, 'Erro: ' + error.message, 'danger');
+      }
+    }
+
+    function showAlert(container, message, type) {
+      container.innerHTML = `<div class="alert alert-${type}"><i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}</div>`;
+    }
+
+    function maskPhone(phone) {
+      const digits = phone.replace(/\D/g, '');
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+### Sistema Conecta&Saúde - Exemplos de Uso da API
+
+## 1. Health Check
+GET http://localhost:3000/api/health
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "database": "saude.db",
+    "time": "2026-06-01T15:21:14.304Z",
+    "runtime": "node"
+  }
+}
+
+---
+
+## 2. Login - Administrador
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "document": "00000000000",
+  "password": "admin123"
+}
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "token": "eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc",
+    "user": {
+      "id": 1,
+      "role": "administrador",
+      "name": "Administrador UBS",
+      "document": "00000000000",
+      "email": "admin@ubs.local",
+      "position": "Administrador"
+    }
+  }
+}
+
+---
+
+## 3. Listar UBS (Sem Autenticação)
+GET http://localhost:3000/api/ubs
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "id": 1,
+        "name": "UBS Centro",
+        "address": "Rua Principal, 100",
+        "phone": "(98) 3241-1234",
+        "email": "ubs.centro@saude.gov.br",
+        "latitude": -2.9116,
+        "longitude": -45.3978,
+        "district": "Centro",
+        "city": "Santa Inês",
+        "state": "MA",
+        "capacity": 100,
+        "available": 1,
+        "created_at": "2026-06-01T15:18:40.074Z",
+        "updated_at": "2026-06-01T15:18:40.074Z"
+      },
+      {
+        "id": 2,
+        "name": "UBS Santa Rita",
+        "address": "Av. Santa Rita, 250",
+        "phone": "(98) 3241-5678",
+        "email": "ubs.rita@saude.gov.br",
+        "latitude": -2.9156,
+        "longitude": -45.395,
+        "district": "Santa Rita",
+        "city": "Santa Inês",
+        "state": "MA",
+        "capacity": 80,
+        "available": 1,
+        "created_at": "2026-06-01T15:18:40.074Z",
+        "updated_at": "2026-06-01T15:18:40.074Z"
+      },
+      {
+        "id": 3,
+        "name": "UBS Vila Nova",
+        "address": "Rua das Flores, 500",
+        "phone": "(98) 3241-9012",
+        "email": "ubs.nova@saude.gov.br",
+        "latitude": -2.92,
+        "longitude": -45.4,
+        "district": "Vila Nova",
+        "city": "Santa Inês",
+        "state": "MA",
+        "capacity": 90,
+        "available": 1,
+        "created_at": "2026-06-01T15:18:40.074Z",
+        "updated_at": "2026-06-01T15:18:40.074Z"
+      },
+      {
+        "id": 4,
+        "name": "UBS Conjunto Esperança",
+        "address": "Rua da Esperança, 300",
+        "phone": "(98) 3241-3456",
+        "email": "ubs.esperanca@saude.gov.br",
+        "latitude": -2.905,
+        "longitude": -45.39,
+        "district": "Conjunto Esperança",
+        "city": "Santa Inês",
+        "state": "MA",
+        "capacity": 75,
+        "available": 1,
+        "created_at": "2026-06-01T15:18:40.074Z",
+        "updated_at": "2026-06-01T15:18:40.074Z"
+      },
+      {
+        "id": 5,
+        "name": "UBS São Francisco",
+        "address": "Rua São Francisco, 150",
+        "phone": "(98) 3241-7890",
+        "email": "ubs.sfrancisco@saude.gov.br",
+        "latitude": -2.925,
+        "longitude": -45.405,
+        "district": "São Francisco",
+        "city": "Santa Inês",
+        "state": "MA",
+        "capacity": 85,
+        "available": 1,
+        "created_at": "2026-06-01T15:18:40.074Z",
+        "updated_at": "2026-06-01T15:18:40.074Z"
+      }
+    ]
+  }
+}
+
+---
+
+## 4. Obter UBS por ID
+GET http://localhost:3000/api/ubs/1
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "name": "UBS Centro",
+    "address": "Rua Principal, 100",
+    "phone": "(98) 3241-1234",
+    "email": "ubs.centro@saude.gov.br",
+    "latitude": -2.9116,
+    "longitude": -45.3978,
+    "district": "Centro",
+    "city": "Santa Inês",
+    "state": "MA",
+    "capacity": 100,
+    "available": 1,
+    "created_at": "2026-06-01T15:18:40.074Z",
+    "updated_at": "2026-06-01T15:18:40.074Z"
+  }
+}
+
+---
+
+## 5. Criar Nova UBS (Requer Autenticação de Administrador)
+POST http://localhost:3000/api/ubs
+Content-Type: application/json
+Authorization: Bearer eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc
+
+{
+  "name": "UBS Bairro Novo",
+  "address": "Rua Nova, 999",
+  "phone": "(98) 3241-0000",
+  "email": "ubs.novo@saude.gov.br",
+  "latitude": -2.915,
+  "longitude": -45.397,
+  "district": "Bairro Novo",
+  "capacity": 120
+}
+
+### Response:
+HTTP/1.1 201 Created
+{
+  "success": true,
+  "data": {
+    "id": 6,
+    "name": "UBS Bairro Novo",
+    "address": "Rua Nova, 999",
+    "phone": "(98) 3241-0000",
+    "email": "ubs.novo@saude.gov.br",
+    "latitude": -2.915,
+    "longitude": -45.397,
+    "district": "Bairro Novo",
+    "city": "Santa Inês",
+    "state": "MA",
+    "capacity": 120,
+    "available": 1,
+    "created_at": "2026-06-01T15:25:00.000Z",
+    "updated_at": "2026-06-01T15:25:00.000Z"
+  }
+}
+
+---
+
+## 6. Atualizar UBS (Requer Autenticação de Administrador)
+PATCH http://localhost:3000/api/ubs/1
+Content-Type: application/json
+Authorization: Bearer eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc
+
+{
+  "phone": "(98) 3241-9999",
+  "capacity": 150
+}
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "name": "UBS Centro",
+    "address": "Rua Principal, 100",
+    "phone": "(98) 3241-9999",
+    "email": "ubs.centro@saude.gov.br",
+    "latitude": -2.9116,
+    "longitude": -45.3978,
+    "district": "Centro",
+    "city": "Santa Inês",
+    "state": "MA",
+    "capacity": 150,
+    "available": 1,
+    "created_at": "2026-06-01T15:18:40.074Z",
+    "updated_at": "2026-06-01T15:25:30.000Z"
+  }
+}
+
+---
+
+## 7. Deletar UBS (Requer Autenticação de Administrador)
+DELETE http://localhost:3000/api/ubs/1
+Authorization: Bearer eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "success": true,
+    "message": "UBS removida com sucesso"
+  }
+}
+
+---
+
+## 8. Relatório de Visão Geral
+GET http://localhost:3000/api/reports/overview
+Authorization: Bearer eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "patients": 1,
+    "professionals": 3,
+    "vaccines": 3,
+    "waiting_queue": 0,
+    "appointments_today": 0,
+    "attendances_done": 0
+  }
+}
+
+---
+
+## 9. Registrar Novo Paciente (Público)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "document": "12345678901",
+  "password": "senha123",
+  "email": "joao@example.com",
+  "phone": "(98) 99999-8888",
+  "birth_date": "1990-05-15",
+  "address": "Rua das Flores, 123"
+}
+
+### Response:
+HTTP/1.1 201 Created
+{
+  "success": true,
+  "data": {
+    "token": "...",
+    "user": {
+      "id": 6,
+      "role": "paciente",
+      "name": "João Silva",
+      "document": "12345678901",
+      "email": "joao@example.com",
+      "phone": "(98) 99999-8888",
+      "birth_date": "1990-05-15",
+      "address": "Rua das Flores, 123",
+      "position": "Paciente",
+      "active": 1
+    }
+  }
+}
+
+---
+
+## 10. Listar Vacinas Disponíveis
+GET http://localhost:3000/api/vaccines/available
+Authorization: Bearer eyJzdWIiOjEsInJvbGUiOiJhZG1pbmlzdHJhZG9yIiwibmFtZSI6IkFkbWluaXN0cmFkb3IgVUJTIiwiZXhwIjoxNzgwMzU2MDg0fQ.jbscj04yXyLh1dsCHzOojP3YrxTnQjH66PMM9Sb0aqc
+
+### Response:
+HTTP/1.1 200 OK
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "id": 1,
+        "name": "Influenza",
+        "quantity": 120
+      },
+      {
+        "id": 2,
+        "name": "Covid-19",
+        "quantity": 90
+      },
+      {
+        "id": 3,
+        "name": "Hepatite B",
+        "quantity": 65
+      }
+    ],
+    "names": ["Influenza", "Covid-19", "Hepatite B"]
+  }
+}
+
+---
+
+## Acessar o Mapa de UBS
+
+Abra seu navegador e acesse:
+http://localhost:3000/mapa.html
+
+O mapa mostrará interativamente:
+- Localização das 5 UBS de Santa Inês MA
+- Informações de contato e endereço
+- Capacidade de atendimento
+- Estatísticas em tempo real

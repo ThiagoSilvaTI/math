@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta&Saude</title>
+  <style>
+    :root {
+      --blue-900: #244f8e;
+      --blue-700: #4e7fbd;
+      --blue-500: #75bee0;
+      --blue-100: #eaf5fb;
+      --ink: #18243a;
+      --muted: #6a7890;
+      --line: #dce7f2;
+      --panel: #ffffff;
+      --bg: #f4f8fc;
+      --green: #22a06b;
+      --yellow: #d99516;
+      --red: #d94f4f;
+      --shadow: 0 18px 45px rgba(36, 79, 142, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(117, 190, 224, 0.16), transparent 32%),
+        linear-gradient(315deg, rgba(78, 127, 189, 0.14), transparent 36%),
+        var(--bg);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(117, 190, 224, 0.55);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 6px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      position: relative;
+      background: conic-gradient(from 215deg, var(--blue-700), var(--blue-500), var(--blue-700));
+      box-shadow: inset 0 0 0 6px #fff;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 13px 22px;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: -9px 9px 0 -1px #fff, 9px 9px 0 -1px #fff;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 64px;
+      left: 20px;
+      top: -5px;
+      border-radius: 999px;
+      background: #fff;
+      transform: rotate(-35deg);
+      opacity: 0.96;
+    }
+
+    .logo-mark {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .logo-mark.small {
+      width: 42px;
+      height: 42px;
+    }
+
+    .logo-mark.large {
+      width: clamp(82px, 11vw, 124px);
+      height: clamp(82px, 11vw, 124px);
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-brand-text span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--blue-700);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+      color: var(--blue-900);
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button {
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: var(--blue-100);
+      color: var(--blue-900);
+    }
+
+    .nav svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      justify-self: center;
+    }
+
+    .operator {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--blue-100);
+      color: var(--blue-900);
+    }
+
+    .operator strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .operator span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .main {
+      padding: 26px;
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .title h2 {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 4vw, 40px);
+      color: var(--blue-900);
+      letter-spacing: 0;
+    }
+
+    .title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn,
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      min-height: 42px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      width: 42px;
+      background: var(--panel);
+      color: var(--blue-900);
+      border: 1px solid var(--line);
+    }
+
+    .primary-btn {
+      padding: 0 16px;
+      background: var(--blue-900);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .secondary-btn {
+      padding: 0 14px;
+      background: var(--blue-100);
+      color: var(--blue-900);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .ghost-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      background: transparent;
+      color: var(--blue-900);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .ghost-btn:hover,
+    .icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg,
+    .primary-btn svg,
+    .secondary-btn svg,
+    .ghost-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .patient-strip {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(150px, 0.45fr));
+      gap: 12px;
+    }
+
+    .patient-card {
+      min-height: 84px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .patient-card strong {
+      display: block;
+      color: var(--blue-900);
+      margin-bottom: 5px;
+    }
+
+    .patient-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(34, 160, 107, 0.12);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 18px 0;
+    }
+
+    .panel-header h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--blue-900);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-100);
+      color: var(--blue-900);
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(150px, 0.45fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar input,
+    .toolbar select,
+    select {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      min-height: 128px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--blue-900);
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .trend {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--green);
+    }
+
+    .trend.warn {
+      color: var(--yellow);
+    }
+
+    .map-wrap {
+      padding: 18px;
+    }
+
+    .city-map {
+      position: relative;
+      min-height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(36, 79, 142, 0.07) 1px, transparent 1px),
+        linear-gradient(rgba(36, 79, 142, 0.07) 1px, transparent 1px),
+        #f8fcff;
+      background-size: 46px 46px;
+    }
+
+    .road {
+      position: absolute;
+      height: 16px;
+      width: 130%;
+      left: -14%;
+      top: 47%;
+      background: rgba(78, 127, 189, 0.18);
+      transform: rotate(-17deg);
+      border-radius: 999px;
+    }
+
+    .road.second {
+      top: 63%;
+      transform: rotate(18deg);
+      background: rgba(117, 190, 224, 0.28);
+    }
+
+    .district {
+      position: absolute;
+      border: 1px solid rgba(78, 127, 189, 0.18);
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 8px;
+    }
+
+    .d1 { inset: 34px auto auto 38px; width: 28%; height: 30%; }
+    .d2 { inset: 42px 46px auto auto; width: 38%; height: 24%; }
+    .d3 { inset: auto auto 36px 58px; width: 34%; height: 28%; }
+    .d4 { inset: auto 44px 44px auto; width: 36%; height: 34%; }
+
+    .unit {
+      position: absolute;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-width: 150px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(36, 79, 142, 0.14);
+      font-size: 12px;
+      transition: transform 0.18s ease, outline 0.18s ease;
+      cursor: pointer;
+    }
+
+    .unit i {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-style: normal;
+      font-weight: 700;
+      background: var(--green);
+    }
+
+    .unit.busy i {
+      background: var(--yellow);
+    }
+
+    .unit.full i {
+      background: var(--red);
+    }
+
+    .unit strong {
+      display: block;
+      color: var(--blue-900);
+      margin-bottom: 2px;
+    }
+
+    .u1 { left: 10%; top: 19%; }
+    .u2 { right: 13%; top: 20%; }
+    .u3 { left: 20%; bottom: 18%; }
+    .u4 { right: 12%; bottom: 22%; }
+
+    .queue-list,
+    .notice-list,
+    .form-box,
+    .camera-box {
+      padding: 18px;
+    }
+
+    .unit-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .unit-summary strong {
+      color: var(--blue-900);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .unit-summary span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .queue-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 18px 18px 0;
+    }
+
+    .queue-item,
+    .notice {
+      display: grid;
+      gap: 8px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .queue-item:last-child,
+    .notice:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .queue-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .queue-top strong {
+      color: var(--blue-900);
+    }
+
+    .queue-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--blue-100);
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue-700), var(--blue-500));
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .form-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(117, 190, 224, 0.16), rgba(255, 255, 255, 0.92));
+      color: var(--blue-900);
+      font-weight: 800;
+    }
+
+    .form-logo span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--blue-100);
+      border-radius: 8px;
+    }
+
+    .tabs button {
+      min-height: 36px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tabs button.active {
+      background: #fff;
+      color: var(--blue-900);
+      box-shadow: 0 8px 18px rgba(36, 79, 142, 0.10);
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pin-pad button {
+      aspect-ratio: 1.8;
+      border-radius: 8px;
+      background: var(--blue-100);
+      color: var(--blue-900);
+      font-weight: 800;
+    }
+
+    .pin-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ticket-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--blue-100);
+      border: 1px solid var(--line);
+    }
+
+    .ticket-card strong {
+      color: var(--blue-900);
+      font-size: 24px;
+    }
+
+    .ticket-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .camera {
+      position: relative;
+      min-height: 250px;
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(24, 36, 58, 0.76), rgba(36, 79, 142, 0.66)),
+        repeating-linear-gradient(90deg, #dbe6ef 0 36px, #cfddea 36px 72px);
+      color: #fff;
+    }
+
+    .scan {
+      position: absolute;
+      inset: 32px;
+      border: 2px solid rgba(117, 190, 224, 0.95);
+      border-radius: 8px;
+    }
+
+    .scan::before,
+    .scan::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: #fff;
+      border-style: solid;
+    }
+
+    .scan::before {
+      left: -2px;
+      top: -2px;
+      border-width: 4px 0 0 4px;
+    }
+
+    .scan::after {
+      right: -2px;
+      bottom: -2px;
+      border-width: 0 4px 4px 0;
+    }
+
+    .ar-card {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 48px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      display: grid;
+      gap: 5px;
+    }
+
+    .ar-card strong {
+      color: var(--blue-900);
+    }
+
+    .notice {
+      grid-template-columns: 12px 1fr;
+      align-items: start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue-500);
+      margin-top: 5px;
+    }
+
+    .notice strong {
+      display: block;
+      color: var(--blue-900);
+      margin-bottom: 4px;
+    }
+
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.35;
+      font-size: 13px;
+    }
+
+    .unit.selected {
+      outline: 3px solid rgba(117, 190, 224, 0.75);
+      transform: translateY(-3px);
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      top: 12%;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 0 18px rgba(117, 190, 224, 0.95);
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 12%; }
+      50% { top: 86%; }
+    }
+
+    .notice.new {
+      animation: noticePulse 0.9s ease;
+    }
+
+    @keyframes noticePulse {
+      from { background: var(--blue-100); padding-left: 10px; }
+      to { background: transparent; padding-left: 0; }
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 10;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 14px 16px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--blue-900);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(24, 36, 58, 0.45);
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(440px, 100%);
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal-card h3 {
+      margin: 0;
+      color: var(--blue-900);
+    }
+
+    .modal-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .operator {
+        margin-top: 0;
+      }
+
+      .grid,
+      .split,
+      .patient-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .main,
+      .sidebar {
+        padding: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-brand {
+        align-items: flex-start;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .nav,
+      .stats,
+      .toolbar,
+      .field-row,
+      .queue-controls,
+      .unit-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .city-map {
+        min-height: 560px;
+      }
+
+      .unit {
+        min-width: 135px;
+      }
+
+      .u1 { left: 7%; top: 9%; }
+      .u2 { right: 6%; top: 28%; }
+      .u3 { left: 9%; bottom: 24%; }
+      .u4 { right: 6%; bottom: 7%; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <linearGradient id="logoBlue" x1="20" y1="96" x2="95" y2="22" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4e7fbd" />
+        <stop offset="1" stop-color="#75bee0" />
+      </linearGradient>
+      <symbol id="conecta-logo-mark" viewBox="0 0 120 120">
+        <path d="M93 19c17 18 20 47 8 69" stroke="url(#logoBlue)" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path d="M28 94C10 75 9 45 24 25" stroke="#4e7fbd" stroke-width="10" stroke-linecap="round" fill="none" />
+        <rect x="50" y="30" width="22" height="62" rx="6" fill="url(#logoBlue)" />
+        <rect x="30" y="50" width="62" height="22" rx="6" fill="url(#logoBlue)" />
+        <path d="M77 12C43 6 28 28 45 48c11 13 32 22 40 37 8 15-3 26-18 27" stroke="#f4f8fc" stroke-width="19" stroke-linecap="round" fill="none" />
+        <path d="M77 12C43 6 28 28 45 48c11 13 32 22 40 37 8 15-3 26-18 27" stroke="url(#logoBlue)" stroke-width="10" stroke-linecap="round" fill="none" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="logo-mark" aria-hidden="true"><use href="#conecta-logo-mark"></use></svg>
+        <div>
+          <h1>Conecta&Saúde</h1>
+          <span>Gestão urbana de UBS</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Menu principal">
+        <button class="active" type="button" title="Dashboard Urbano">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>
+          Dashboard Urbano
+        </button>
+        <button type="button" title="Login e Cadastro">
+          <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          Login/Cadastro
+        </button>
+        <button type="button" title="Senha Virtual">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10M7 12h10M7 17h6"/><path d="M5 3h14a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/></svg>
+          Senha Virtual
+        </button>
+        <button type="button" title="Fila Digital">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Fila Digital
+        </button>
+        <button type="button" title="Mapa das UBS">
+          <svg viewBox="0 0 24 24"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+          Mapa das UBS
+        </button>
+        <button type="button" title="Realidade Aumentada">
+          <svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 12h8M12 8v8"/></svg>
+          Realidade Aumentada
+        </button>
+        <button type="button" title="Notificações">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          Notificações
+        </button>
+      </nav>
+
+      <div class="operator">
+        <strong>Atendimento online</strong>
+        <span>8 UBS sincronizadas agora</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="topbar">
+        <div class="hero-brand">
+          <svg class="logo-mark large" aria-hidden="true"><use href="#conecta-logo-mark"></use></svg>
+          <div class="title hero-brand-text">
+            <span>Conecta&Saúde</span>
+            <h2>Dashboard Urbano</h2>
+            <p>Monitoramento de filas, lotação em tempo real, localização de postos e avisos de atendimento para a rede municipal de saúde.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" type="button" title="Atualizar">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          </button>
+          <button class="icon-btn" type="button" title="Notificações">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          </button>
+          <button class="primary-btn" id="newTicketButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Pedir senha
+          </button>
+          <button class="secondary-btn" id="logoutButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Sair
+          </button>
+        </div>
+      </section>
+
+      <section class="patient-strip" aria-label="Resumo do atendimento">
+        <article class="panel patient-card">
+          <div>
+            <strong id="patientName">Visitante</strong>
+            <span id="patientDoc">Entre ou cadastre-se para acompanhar sua senha.</span>
+          </div>
+          <span class="status-pill" id="loginStatus">Aguardando acesso</span>
+        </article>
+        <article class="panel patient-card">
+          <div>
+            <strong id="activeTicket">Sem senha</strong>
+            <span>Senha virtual ativa</span>
+          </div>
+        </article>
+        <article class="panel patient-card">
+          <div>
+            <strong id="selectedUnitName">UBS Centro</strong>
+            <span>Unidade selecionada</span>
+          </div>
+        </article>
+        <article class="panel patient-card">
+          <div>
+            <strong id="estimatedTime">14 min</strong>
+            <span>Previsão de atendimento</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="stats" aria-label="Estatisticas da cidade">
+        <article class="panel stat">
+          <small>Atendimentos hoje</small>
+          <strong>1.248</strong>
+          <span class="trend">+12% concluídos</span>
+        </article>
+        <article class="panel stat">
+          <small>Pessoas na fila</small>
+          <strong>317</strong>
+          <span class="trend warn">42 prioritários</span>
+        </article>
+        <article class="panel stat">
+          <small>Tempo médio</small>
+          <strong>28 min</strong>
+          <span class="trend">-9 min desde 8h</span>
+        </article>
+        <article class="panel stat">
+          <small>Lotação geral</small>
+          <strong>68%</strong>
+          <span class="trend warn">2 UBS críticas</span>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Mapa das UBS e postos</h3>
+            <span class="tag">Lotação em tempo real</span>
+          </div>
+          <div class="map-wrap">
+            <div class="toolbar">
+              <input id="unitSearch" type="search" placeholder="Buscar UBS ou posto" aria-label="Buscar UBS ou posto" />
+              <select id="loadFilter" aria-label="Filtrar lotação">
+                <option value="all">Todas as lotações</option>
+                <option value="free">Menor lotação</option>
+                <option value="busy">Atenção</option>
+                <option value="full">Críticas</option>
+              </select>
+            </div>
+            <div class="city-map" aria-label="Mapa ilustrativo da cidade com unidades de saúde">
+              <div class="district d1"></div>
+              <div class="district d2"></div>
+              <div class="district d3"></div>
+              <div class="district d4"></div>
+              <div class="road"></div>
+              <div class="road second"></div>
+              <div class="unit u1">
+                <i>+</i>
+                <span><strong>UBS Centro</strong>42% ocupada</span>
+              </div>
+              <div class="unit u2 busy">
+                <i>+</i>
+                <span><strong>UBS Norte</strong>76% ocupada</span>
+              </div>
+              <div class="unit u3">
+                <i>+</i>
+                <span><strong>Posto Oeste</strong>51% ocupado</span>
+              </div>
+              <div class="unit u4 full">
+                <i>+</i>
+                <span><strong>UBS Leste</strong>94% ocupada</span>
+              </div>
+            </div>
+            <div class="unit-summary">
+              <div>
+                <strong id="unitDetailTitle">UBS Centro</strong>
+                <span id="unitDetailText">42% ocupada, fila moderada e atendimento previsto em 14 minutos.</span>
+              </div>
+              <button class="secondary-btn" id="routeButton" type="button">Rota até a UBS</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Controle de filas</h3>
+            <span class="tag">Fila digital</span>
+          </div>
+          <div class="queue-controls">
+            <select id="queueFilter" aria-label="Filtrar especialidade">
+              <option value="all">Todas as especialidades</option>
+              <option value="Clínico geral">Clínico geral</option>
+              <option value="Vacinação">Vacinação</option>
+              <option value="Pediatria">Pediatria</option>
+              <option value="Odontologia">Odontologia</option>
+            </select>
+            <button class="ghost-btn" id="callNextButton" type="button">Chamar próxima</button>
+          </div>
+          <div class="queue-list">
+            <div class="queue-item">
+              <div class="queue-top"><strong>Clínico geral</strong><span>86 pessoas</span></div>
+              <div class="meter"><span style="width: 72%"></span></div>
+            </div>
+            <div class="queue-item">
+              <div class="queue-top"><strong>Vacinação</strong><span>34 pessoas</span></div>
+              <div class="meter"><span style="width: 38%"></span></div>
+            </div>
+            <div class="queue-item">
+              <div class="queue-top"><strong>Pediatria</strong><span>58 pessoas</span></div>
+              <div class="meter"><span style="width: 55%"></span></div>
+            </div>
+            <div class="queue-item">
+              <div class="queue-top"><strong>Odontologia</strong><span>21 pessoas</span></div>
+              <div class="meter"><span style="width: 24%"></span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="split">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Entrada do usuário</h3>
+            <span class="tag">Senha virtual</span>
+          </div>
+          <div class="form-box">
+            <div class="form-logo">
+              <svg class="logo-mark small" aria-hidden="true"><use href="#conecta-logo-mark"></use></svg>
+              <div>
+                Conecta&Saúde
+                <span>Acesso seguro ao atendimento</span>
+              </div>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="active" type="button">Login</button>
+              <button type="button">Cadastro</button>
+            </div>
+            <label>
+              CPF ou Cartão SUS
+              <input type="text" placeholder="000.000.000-00" />
+            </label>
+            <div class="field-row">
+              <label>
+                UBS preferida
+                <select id="unitSelect">
+                  <option>UBS Centro</option>
+                  <option>UBS Norte</option>
+                  <option>Posto Oeste</option>
+                  <option>UBS Leste</option>
+                </select>
+              </label>
+              <label>
+                Procedimento
+                <select id="serviceSelect">
+                  <option>Clínico geral</option>
+                  <option>Vacinação</option>
+                  <option>Pediatria</option>
+                  <option>Odontologia</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Senha
+              <input type="password" placeholder="Digite sua senha" />
+            </label>
+            <div class="pin-pad" aria-label="Teclado de senha virtual">
+              <button type="button">1</button>
+              <button type="button">8</button>
+              <button type="button">4</button>
+              <button type="button">6</button>
+              <button type="button">2</button>
+              <button type="button">9</button>
+            </div>
+            <div class="pin-tools">
+              <button class="ghost-btn" id="clearPinButton" type="button">Limpar senha</button>
+            </div>
+            <div class="ticket-card" aria-live="polite">
+              <span>Senha atual</span>
+              <strong id="formTicket">Nenhuma senha gerada</strong>
+              <span id="formTicketInfo">Faça login e solicite uma nova senha.</span>
+            </div>
+            <button class="primary-btn" type="button">Entrar no sistema</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Informações pela câmera</h3>
+            <span class="tag">Realidade aumentada</span>
+          </div>
+          <div class="camera-box">
+            <div class="camera">
+              <div class="scan"></div>
+              <div class="ar-card">
+                <strong>UBS Centro</strong>
+                <span>Guichê 03 chamando senha A-092</span>
+                <span>Tempo estimado: 14 minutos</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Notificações e avisos de atendimento</h3>
+          <span class="tag">Tempo real</span>
+        </div>
+        <div class="notice-list">
+          <div class="notice">
+            <span class="dot"></span>
+            <div>
+              <strong>Senha B-118 chamada na UBS Norte</strong>
+              <p>Paciente deve se dirigir ao guichê 02 para confirmação de dados.</p>
+            </div>
+          </div>
+          <div class="notice">
+            <span class="dot"></span>
+            <div>
+              <strong>UBS Leste com alta lotação</strong>
+              <p>Sistema recomenda redirecionamento para Posto Oeste, com 51% de ocupação.</p>
+            </div>
+          </div>
+          <div class="notice">
+            <span class="dot"></span>
+            <div>
+              <strong>Campanha de vacinação ativa</strong>
+              <p>Disponível hoje em quatro unidades com agendamento por senha virtual.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Confirmar ação</h3>
+      <p id="modalText">Confirme para continuar.</p>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelModalButton" type="button">Cancelar</button>
+        <button class="primary-btn" id="confirmModalButton" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/cliente.js"></script>
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+    const waitForSession = () =>
+      new Promise((resolve) => {
+        if (window.conectaSession) return resolve(window.conectaSession);
+        const timer = setInterval(() => {
+          if (window.conectaSession) {
+            clearInterval(timer);
+            resolve(window.conectaSession);
+          }
+        }, 20);
+      });
+
+    const navButtons = $$(".nav button");
+    const tabs = $$(".tabs button");
+    const statCards = $$(".stat");
+    const unitCards = $$(".unit");
+    const noticeList = $(".notice-list");
+    const queueList = $(".queue-list");
+    const formBox = $(".form-box");
+    const credentialInput = $('input[type="text"]', formBox);
+    const passwordInput = $('input[type="password"]', formBox);
+    const submitButton = $(".form-box .primary-btn");
+    const refreshButton = $('.icon-btn[title="Atualizar"]');
+    const alertButton = $('.icon-btn[title="Notificações"]');
+    const newTicketButton = $("#newTicketButton");
+    const logoutButton = $("#logoutButton");
+    const unitSearch = $("#unitSearch");
+    const loadFilter = $("#loadFilter");
+    const queueFilter = $("#queueFilter");
+    const callNextButton = $("#callNextButton");
+    const unitSelect = $("#unitSelect");
+    const serviceSelect = $("#serviceSelect");
+    const clearPinButton = $("#clearPinButton");
+    const routeButton = $("#routeButton");
+    const modal = $("#confirmModal");
+    const modalTitle = $("#modalTitle");
+    const modalText = $("#modalText");
+    const cancelModalButton = $("#cancelModalButton");
+    const confirmModalButton = $("#confirmModalButton");
+    const camera = $(".camera");
+    const arCard = $(".ar-card");
+
+    let savedState = {};
+    try {
+      savedState = JSON.parse(localStorage.getItem("conectaSaudeState") || "{}");
+    } catch {
+      localStorage.removeItem("conectaSaudeState");
+    }
+    let portalSession = null;
+    const state = {
+      mode: savedState.mode || "login",
+      ticketNumber: savedState.ticketNumber || 92,
+      loggedIn: true,
+      user: {
+        name: savedState.user?.name || "Cliente conectado",
+        doc: savedState.user?.doc || ""
+      },
+      activeTicket: savedState.activeTicket || null,
+      selectedUnit: savedState.selectedUnit || "UBS Centro",
+      selectedService: savedState.selectedService || "Clínico geral",
+      stats: savedState.stats || {
+        atendimentos: 1248,
+        fila: 317,
+        tempo: 28,
+        lotacao: 68
+      },
+      queues: savedState.queues || [
+        { name: "Clínico geral", people: 86, load: 72, wait: 32 },
+        { name: "Vacinação", people: 34, load: 38, wait: 16 },
+        { name: "Pediatria", people: 58, load: 55, wait: 24 },
+        { name: "Odontologia", people: 21, load: 24, wait: 12 }
+      ],
+      units: savedState.units || [
+        { name: "UBS Centro", load: 42, wait: 14, status: "", address: "Rua das Flores, 120" },
+        { name: "UBS Norte", load: 76, wait: 31, status: "busy", address: "Av. Norte, 880" },
+        { name: "Posto Oeste", load: 51, wait: 19, status: "", address: "Rua Oeste, 45" },
+        { name: "UBS Leste", load: 94, wait: 48, status: "full", address: "Av. Leste, 300" }
+      ]
+    };
+
+    state.queues.forEach((queue) => {
+      queue.wait = queue.wait || clamp(Math.round(queue.people / 3), 8, 55);
+      queue.load = queue.load || clamp(Math.round(queue.people / 130 * 100), 10, 100);
+    });
+
+    state.units.forEach((unit, index) => {
+      const fallbackAddresses = ["Rua das Flores, 120", "Av. Norte, 880", "Rua Oeste, 45", "Av. Leste, 300"];
+      unit.address = unit.address || fallbackAddresses[index] || "Endereço municipal";
+      unit.wait = unit.wait || clamp(Math.round(unit.load / 2), 9, 55);
+      unit.status = statusFromLoad(unit.load);
+    });
+
+    const sections = {
+      "Dashboard Urbano": $(".topbar"),
+      "Login/Cadastro": $(".split"),
+      "Senha Virtual": $(".split"),
+      "Fila Digital": $(".grid"),
+      "Mapa das UBS": $(".grid"),
+      "Realidade Aumentada": $(".camera-box"),
+      "Notificações": noticeList
+    };
+
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    document.body.appendChild(toast);
+
+    function saveState() {
+      localStorage.setItem("conectaSaudeState", JSON.stringify({
+        mode: state.mode,
+        ticketNumber: state.ticketNumber,
+        loggedIn: state.loggedIn,
+        user: state.user,
+        activeTicket: state.activeTicket,
+        selectedUnit: state.selectedUnit,
+        selectedService: state.selectedService,
+        stats: state.stats,
+        queues: state.queues,
+        units: state.units
+      }));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function openModal(title, text, onConfirm) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modal.classList.add("open");
+      confirmModalButton.onclick = () => {
+        modal.classList.remove("open");
+        onConfirm?.();
+      };
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function randomStep(maxStep) {
+      return Math.floor(Math.random() * (maxStep * 2 + 1)) - maxStep;
+    }
+
+    function statusFromLoad(load) {
+      if (load >= 90) return "full";
+      if (load >= 70) return "busy";
+      return "";
+    }
+
+    function statusLabel(unit) {
+      if (unit.status === "full") return "crítica";
+      if (unit.status === "busy") return "atenção";
+      return "estável";
+    }
+
+    function addNotice(title, text) {
+      const notice = document.createElement("div");
+      notice.className = "notice new";
+      notice.innerHTML = `
+        <span class="dot"></span>
+        <div>
+          <strong>${title}</strong>
+          <p>${text}</p>
+        </div>
+      `;
+      noticeList.prepend(notice);
+      $$(".notice", noticeList).forEach((item, index) => {
+        if (index > 6) item.remove();
+      });
+      setTimeout(() => notice.classList.remove("new"), 1000);
+    }
+
+    function selectUnit(name) {
+      const unit = state.units.find((item) => item.name === name) || state.units[0];
+      state.selectedUnit = unit.name;
+      unitSelect.value = unit.name;
+      $("#selectedUnitName").textContent = unit.name;
+      $("#estimatedTime").textContent = `${unit.wait} min`;
+      $("#unitDetailTitle").textContent = unit.name;
+      $("#unitDetailText").textContent = `${unit.load}% ocupada, status ${statusLabel(unit)} e atendimento previsto em ${unit.wait} minutos. ${unit.address}.`;
+      arCard.querySelector("strong").textContent = unit.name;
+      arCard.querySelectorAll("span")[1].textContent = `Lotação atual: ${unit.load}%`;
+
+      unitCards.forEach((card, index) => {
+        card.classList.toggle("selected", state.units[index].name === unit.name);
+      });
+
+      saveState();
+    }
+
+    function renderPatient() {
+      $("#patientName").textContent = state.loggedIn ? state.user.name : "Visitante";
+      $("#patientDoc").textContent = state.loggedIn ? state.user.doc : "Entre ou cadastre-se para acompanhar sua senha.";
+      $("#loginStatus").textContent = state.loggedIn ? "Acesso liberado" : "Aguardando acesso";
+      $("#activeTicket").textContent = state.activeTicket?.code || "Sem senha";
+      $("#formTicket").textContent = state.activeTicket?.code || "Nenhuma senha gerada";
+      $("#formTicketInfo").textContent = state.activeTicket
+        ? `${state.activeTicket.service} em ${state.activeTicket.unit}, posição ${state.activeTicket.position}.`
+        : "Faça login e solicite uma nova senha.";
+      newTicketButton.disabled = !state.loggedIn;
+    }
+
+    function renderStats() {
+      const values = [
+        { value: state.stats.atendimentos.toLocaleString("pt-BR"), trend: "+12% concluídos" },
+        { value: state.stats.fila, trend: `${Math.max(20, Math.round(state.stats.fila * 0.13))} prioritários` },
+        { value: `${state.stats.tempo} min`, trend: state.stats.tempo <= 25 ? "fluxo acelerado" : "atenção ao tempo" },
+        { value: `${state.stats.lotacao}%`, trend: state.stats.lotacao >= 75 ? "lotação elevada" : "rede estável" }
+      ];
+
+      statCards.forEach((card, index) => {
+        card.querySelector("strong").textContent = values[index].value;
+        card.querySelector(".trend").textContent = values[index].trend;
+      });
+    }
+
+    function renderQueues() {
+      const filter = queueFilter.value;
+      const queues = filter === "all" ? state.queues : state.queues.filter((queue) => queue.name === filter);
+
+      queueList.innerHTML = queues.map((queue) => `
+        <div class="queue-item">
+          <div class="queue-top"><strong>${queue.name}</strong><span>${queue.people} pessoas</span></div>
+          <div class="meter"><span style="width: ${queue.load}%"></span></div>
+          <div class="queue-meta">
+            <span>Espera média: ${queue.wait} min</span>
+            <button class="ghost-btn queue-ticket" type="button" data-service="${queue.name}">Gerar senha</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderUnits() {
+      const search = unitSearch.value.trim().toLowerCase();
+      const filter = loadFilter.value;
+
+      unitCards.forEach((card, index) => {
+        const unit = state.units[index];
+        unit.status = statusFromLoad(unit.load);
+        const matchesSearch = unit.name.toLowerCase().includes(search);
+        const matchesFilter =
+          filter === "all" ||
+          (filter === "free" && !unit.status) ||
+          (filter === "busy" && unit.status === "busy") ||
+          (filter === "full" && unit.status === "full");
+
+        card.hidden = !matchesSearch || !matchesFilter;
+        card.classList.remove("busy", "full");
+        if (unit.status) card.classList.add(unit.status);
+        card.querySelector("strong").textContent = unit.name;
+        card.querySelector("span").lastChild.textContent = `${unit.load}% ocupada`;
+        card.classList.toggle("selected", unit.name === state.selectedUnit);
+      });
+
+      selectUnit(state.selectedUnit);
+    }
+
+    function refreshData() {
+      state.stats.atendimentos += Math.floor(Math.random() * 18) + 4;
+      state.stats.fila = clamp(state.stats.fila + randomStep(18), 210, 420);
+      state.stats.tempo = clamp(state.stats.tempo + randomStep(4), 12, 48);
+      state.stats.lotacao = clamp(state.stats.lotacao + randomStep(5), 42, 96);
+
+      state.queues.forEach((queue) => {
+        queue.people = clamp(queue.people + randomStep(9), 5, 130);
+        queue.load = clamp(Math.round(queue.people / 130 * 100), 10, 100);
+        queue.wait = clamp(Math.round(queue.people / 3), 8, 55);
+      });
+
+      state.units.forEach((unit) => {
+        unit.load = clamp(unit.load + randomStep(8), 20, 98);
+        unit.wait = clamp(Math.round(unit.load / 2), 9, 55);
+        unit.status = statusFromLoad(unit.load);
+      });
+
+      renderAll();
+      saveState();
+    }
+
+    function setFormMode(mode) {
+      state.mode = mode;
+      tabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.textContent.trim().toLowerCase() === mode);
+      });
+
+      credentialInput.placeholder = mode === "cadastro" ? "Digite CPF ou Cartão SUS" : "000.000.000-00";
+      passwordInput.placeholder = mode === "cadastro" ? "Crie uma senha" : "Digite sua senha";
+      submitButton.textContent = mode === "cadastro" ? "Criar cadastro" : "Entrar no sistema";
+      saveState();
+    }
+
+    function authenticate() {
+      const doc = credentialInput.value.trim();
+      const password = passwordInput.value.trim();
+      if (!doc || !password) {
+        showToast("Preencha CPF/Cartão SUS e senha para continuar.");
+        return;
+      }
+
+      state.loggedIn = true;
+      state.user = {
+        name: state.mode === "cadastro" ? "Novo usuário" : "Paciente conectado",
+        doc
+      };
+      state.selectedUnit = unitSelect.value;
+      state.selectedService = serviceSelect.value;
+      renderAll();
+      addNotice(state.mode === "cadastro" ? "Cadastro criado" : "Login realizado", "Usuário liberado para solicitar senha virtual e acompanhar atendimento.");
+      showToast("Acesso liberado ao Conecta&Saúde.");
+      saveState();
+    }
+
+    async function createTicket(service = serviceSelect.value) {
+      if (!state.loggedIn) {
+        showToast("Faça login antes de solicitar a senha de atendimento.");
+        $(".split").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      try {
+        const entry = await window.conectaApi.requestTicket(service);
+        const unit = unitSelect.value;
+        state.activeTicket = {
+          code: entry.ticket,
+          unit,
+          service: entry.service_type,
+          position: entry.position || 1,
+          wait: entry.estimated_wait_minutes || 0
+        };
+
+        $("#activeTicket").textContent = state.activeTicket.code;
+        $("#estimatedTime").textContent = `${state.activeTicket.wait} min`;
+        arCard.querySelector("span").textContent = `Senha ${state.activeTicket.code} registrada`;
+        addNotice(
+          `Senha ${state.activeTicket.code} solicitada`,
+          `${service} · posição ${state.activeTicket.position}, espera estimada ${state.activeTicket.wait} min.`
+        );
+        showToast(`Senha de atendimento: ${state.activeTicket.code}`);
+        renderAll();
+        saveState();
+      } catch (error) {
+        showToast(error.message || "Não foi possível gerar a senha.");
+      }
+    }
+
+    function callNext() {
+      const filter = queueFilter.value;
+      const queue = state.queues.find((item) => filter === "all" ? item.people > 0 : item.name === filter);
+      if (!queue) {
+        showToast("Não há pacientes nesta fila agora.");
+        return;
+      }
+
+      queue.people = clamp(queue.people - 1, 0, 130);
+      queue.load = clamp(Math.round(queue.people / 130 * 100), 0, 100);
+      queue.wait = clamp(Math.round(queue.people / 3), 0, 55);
+      state.stats.atendimentos += 1;
+      state.stats.fila = clamp(state.stats.fila - 1, 0, 500);
+      addNotice(`Próxima senha chamada`, `${queue.name}: paciente encaminhado ao guichê disponível.`);
+      renderAll();
+      saveState();
+    }
+
+    function renderAll() {
+      renderPatient();
+      renderStats();
+      renderQueues();
+      renderUnits();
+      selectUnit(state.selectedUnit);
+    }
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const label = button.textContent.trim();
+        navButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        if (label === "Login/Cadastro") setFormMode("login");
+        if (label === "Senha Virtual") passwordInput.focus();
+        sections[label]?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    tabs.forEach((button) => {
+      button.addEventListener("click", () => setFormMode(button.textContent.trim().toLowerCase()));
+    });
+
+    $$(".pin-pad button").forEach((button) => {
+      button.addEventListener("click", () => {
+        passwordInput.value += button.textContent.trim();
+        passwordInput.focus();
+      });
+    });
+
+    queueList.addEventListener("click", (event) => {
+      const button = event.target.closest(".queue-ticket");
+      if (button) createTicket(button.dataset.service);
+    });
+
+    unitCards.forEach((card, index) => {
+      card.addEventListener("click", () => selectUnit(state.units[index].name));
+    });
+
+    submitButton.addEventListener("click", authenticate);
+    clearPinButton.addEventListener("click", () => {
+      passwordInput.value = "";
+      passwordInput.focus();
+    });
+    newTicketButton.addEventListener("click", () => createTicket());
+    logoutButton.addEventListener("click", () => {
+      window.conectaApi?.clearSession?.();
+      localStorage.removeItem("conectaSaudeSession");
+      window.location.href = "/inicio.html";
+    });
+    refreshButton.addEventListener("click", () => {
+      refreshData();
+      showToast("Dados de filas, UBS e estatísticas atualizados.");
+    });
+    alertButton?.addEventListener("click", () => {
+      addNotice("Aviso enviado aos pacientes", "Notificação de atendimento disparada para usuários da fila ativa.");
+      showToast("Notificação enviada.");
+      noticeList.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    queueFilter.addEventListener("change", renderQueues);
+    unitSearch.addEventListener("input", renderUnits);
+    loadFilter.addEventListener("change", renderUnits);
+    unitSelect.addEventListener("change", () => selectUnit(unitSelect.value));
+    serviceSelect.addEventListener("change", () => {
+      state.selectedService = serviceSelect.value;
+      saveState();
+    });
+    routeButton.addEventListener("click", () => {
+      const unit = state.units.find((item) => item.name === state.selectedUnit);
+      showToast(`Rota simulada para ${unit.name}: ${unit.address}.`);
+    });
+    callNextButton.addEventListener("click", () => {
+      openModal("Chamar próxima senha", "Esta ação remove uma pessoa da fila selecionada e registra um atendimento concluído.", callNext);
+    });
+    cancelModalButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    if (!camera.querySelector(".scan-line")) {
+      camera.insertAdjacentHTML("beforeend", '<div class="scan-line" aria-hidden="true"></div>');
+    }
+
+    unitSelect.value = state.selectedUnit;
+    serviceSelect.value = state.selectedService;
+    setFormMode(state.mode);
+    renderAll();
+
+    waitForSession().then(async (session) => {
+      portalSession = session;
+      state.user = {
+        name: session.user.name,
+        doc: session.user.document
+      };
+      state.loggedIn = true;
+      try {
+        const queueInfo = await window.conectaApi.fetchMyTicket();
+        if (queueInfo.active && queueInfo.entry) {
+          state.activeTicket = {
+            code: queueInfo.entry.ticket,
+            unit: state.selectedUnit,
+            service: queueInfo.entry.service_type,
+            position: queueInfo.entry.position,
+            wait: queueInfo.entry.estimated_wait_minutes
+          };
+          $("#estimatedTime").textContent = `${state.activeTicket.wait} min`;
+          renderAll();
+        }
+      } catch {
+        showToast("Não foi possível carregar sua senha ativa.");
+      }
+
+      renderPatient();
+    });
+
+    setInterval(refreshData, 9000);
+  </script>
+</body>
+</html>

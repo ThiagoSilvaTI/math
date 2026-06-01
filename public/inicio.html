@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta&Saúde | Início</title>
+  <link rel="stylesheet" href="css/inicio.css" />
+</head>
+<body>
+  <main class="welcome">
+    <header class="topbar">
+      <a class="brand" href="inicio.html" aria-label="Conecta&Saúde">
+        <img src="assets/av.jpeg" alt="Logo Conecta&Saúde" />
+        <span>Conecta&Saúde</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação inicial">
+        <a href="#recursos">Recursos</a>
+        <a href="#campanha">Campanha</a>
+        <a href="#fluxo">Como funciona</a>
+        <a href="mapa.html" style="color: #667eea; font-weight: 600;">🗺️ Mapa de UBS</a>
+        <a href="login-admin.html" style="color: #764ba2; font-weight: 600;">Admin</a>
+        <button id="openLoginButton" type="button">Entrar</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Saúde pública mais rápida e conectada</span>
+        <h1>Atendimento, filas e UBS da cidade em um só lugar.</h1>
+        <p>
+          O Conecta&Saúde conecta pacientes, UBS e gestores com senha virtual,
+          fila digital, mapa de unidades, lotação em tempo real e avisos de atendimento.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" id="dashboardButton" type="button">Acessar Dashboard Urbano</button>
+        </div>
+
+        <div class="login-card" aria-label="Acesso ao sistema">
+          <div>
+            <strong id="sessionTitle">Acesso protegido</strong>
+            <span id="sessionText">Entre com login e senha para abrir o dashboard.</span>
+          </div>
+          <button id="quickLoginButton" type="button">Login</button>
+        </div>
+      </div>
+
+      <aside class="preview" aria-label="Prévia do sistema">
+        <div class="preview-header">
+          <img src="assets/av.jpeg" alt="" />
+          <div>
+            <strong>Dashboard Urbano</strong>
+            <span>Atualizado agora</span>
+          </div>
+        </div>
+
+        <div class="preview-stats">
+          <div>
+            <span>Atendimentos</span>
+            <strong id="attendances">1.248</strong>
+          </div>
+          <div>
+            <span>Fila ativa</span>
+            <strong id="queue">317</strong>
+          </div>
+          <div>
+            <span>Tempo médio</span>
+            <strong id="time">28 min</strong>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <span>Senha virtual</span>
+          <strong id="ticket">A-092</strong>
+          <p>UBS Centro · Clínico geral · previsão de 14 minutos</p>
+        </div>
+
+        <div class="mini-map">
+          <span class="unit unit-a">UBS Centro</span>
+          <span class="unit unit-b">UBS Norte</span>
+          <span class="unit unit-c">Posto Oeste</span>
+          <span class="route"></span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="impact">
+      <article>
+        <strong>8</strong>
+        <span>UBS conectadas</span>
+      </article>
+      <article>
+        <strong>24h</strong>
+        <span>avisos ativos</span>
+      </article>
+      <article>
+        <strong>42%</strong>
+        <span>menos espera presencial</span>
+      </article>
+      <article>
+        <strong>100%</strong>
+        <span>fluxo monitorado</span>
+      </article>
+    </section>
+
+    <section class="features" id="recursos">
+      <article>
+        <span>01</span>
+        <h2>Senha virtual</h2>
+        <p>O usuário gera senha, acompanha posição e recebe aviso quando estiver perto da chamada.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h2>Mapa das UBS</h2>
+        <p>Mostra localização, lotação e tempo estimado de atendimento em cada unidade da cidade.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h2>Gestão urbana</h2>
+        <p>Organiza filas, prioriza alertas e ajuda a prefeitura a enxergar gargalos em tempo real.</p>
+      </article>
+    </section>
+
+    <section class="campaign" id="campanha">
+      <div>
+        <span class="eyebrow">Campanha Conecta&Saúde</span>
+        <h2>Menos espera, mais orientação e atendimento no tempo certo.</h2>
+        <p>
+          A campanha incentiva o uso da senha virtual e do mapa das UBS para reduzir filas
+          presenciais, orientar pacientes e distribuir melhor a procura entre as unidades.
+        </p>
+      </div>
+      <div class="campaign-panel">
+        <strong>Participe pelo app</strong>
+        <span>Consulte a UBS mais próxima, acompanhe sua senha e receba avisos antes de sair de casa.</span>
+        <small>Campanha municipal para atendimento mais organizado, acessível e transparente.</small>
+      </div>
+    </section>
+
+    <section class="flow" id="fluxo">
+      <div>
+        <span class="eyebrow">Fluxo do usuário</span>
+        <h2>Do cadastro ao atendimento sem confusão.</h2>
+      </div>
+      <ol>
+        <li>O paciente cria cadastro ou entra com CPF e senha.</li>
+        <li>O sistema orienta qual UBS está com melhor condição de atendimento.</li>
+        <li>O dashboard é liberado para acompanhar filas e UBS.</li>
+        <li>O paciente recebe senha virtual e aviso de atendimento.</li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <section class="auth-card">
+      <button class="close-button" id="closeAuthButton" type="button" aria-label="Fechar">×</button>
+      <div class="auth-heading">
+        <img src="assets/av.jpeg" alt="" />
+        <div>
+          <h2 id="authTitle">Entrar no Conecta&Saúde</h2>
+          <p id="authSubtitle">Escolha seu perfil e informe CPF e senha.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="active" data-mode="login" type="button">Login</button>
+        <button data-mode="cadastro" type="button">Cadastro</button>
+      </div>
+
+      <form id="authForm">
+        <div id="cadastroProfile" class="cadastro-profile" hidden>
+          <span class="profile-badge">Cadastro de Cliente</span>
+          <p>Solicite sua senha de atendimento nas UBS de Santa Inês. Profissionais de saúde são cadastrados pelo administrador.</p>
+        </div>
+
+        <fieldset id="roleField" class="role-field">
+          <legend>Perfil de acesso</legend>
+          <div class="role-grid" role="radiogroup" aria-label="Perfil de acesso">
+            <label class="role-card">
+              <input type="radio" name="accessRole" value="cliente" checked />
+              <span class="role-icon" aria-hidden="true">🧑</span>
+              <strong>Cliente</strong>
+              <small>Senha virtual e fila</small>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="accessRole" value="atendente" />
+              <span class="role-icon" aria-hidden="true">📋</span>
+              <strong>Atendente</strong>
+              <small>Chamar senhas</small>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="accessRole" value="medico" />
+              <span class="role-icon" aria-hidden="true">👨‍⚕️</span>
+              <strong>Médico</strong>
+              <small>Disponibilidade</small>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="accessRole" value="enfermeiro" />
+              <span class="role-icon" aria-hidden="true">💉</span>
+              <strong>Enfermeiro</strong>
+              <small>Vacinas</small>
+            </label>
+          </div>
+          <p id="roleHint" class="role-hint">Entre com CPF e senha nesta tela.</p>
+        </fieldset>
+
+        <label id="nameField">
+          Nome completo
+          <input id="nameInput" type="text" autocomplete="name" placeholder="Digite seu nome completo" />
+        </label>
+        <label id="emailField" hidden>
+          E-mail (opcional)
+          <input id="emailInput" type="email" autocomplete="email" placeholder="seu@email.com" />
+        </label>
+        <label id="phoneField" hidden>
+          Telefone (opcional)
+          <input id="phoneInput" type="tel" autocomplete="tel" placeholder="(98) 99999-9999" />
+        </label>
+        <label>
+          CPF ou Cartão SUS
+          <input id="docInput" type="text" autocomplete="username" placeholder="123.456.789-00" required />
+        </label>
+        <label>
+          Senha
+          <span class="password-field">
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite sua senha" required />
+            <button id="togglePasswordButton" type="button" aria-label="Mostrar senha" title="Mostrar senha">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </span>
+        </label>
+        <button class="primary-button" id="submitAuthButton" type="submit">Entrar</button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="js/inicio.js"></script>
+</body>
+</html>

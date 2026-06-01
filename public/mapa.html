@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de UBS - Santa Inês MA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+    
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    #map {
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      height: 500px;
+      width: 100%;
+    }
+    
+    .sidebar {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      overflow-y: auto;
+      max-height: 500px;
+    }
+    
+    .sidebar h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+    
+    .ubs-item {
+      padding: 12px;
+      border-left: 4px solid #667eea;
+      margin-bottom: 12px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .ubs-item:hover {
+      background: #e9ecef;
+      border-left-color: #764ba2;
+      transform: translateX(5px);
+    }
+    
+    .ubs-item.active {
+      border-left-color: #764ba2;
+      background: #e7e5ff;
+    }
+    
+    .ubs-name {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 0.95em;
+    }
+    
+    .ubs-district {
+      font-size: 0.85em;
+      color: #666;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2em;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      color: #666;
+      font-size: 0.9em;
+    }
+    
+    .loading {
+      text-align: center;
+      color: white;
+      font-size: 1.1em;
+      padding: 20px;
+    }
+    
+    .error {
+      background: #ff6b6b;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+      
+      .sidebar {
+        max-height: 300px;
+      }
+      
+      .header h1 {
+        font-size: 1.8em;
+      }
+      
+      #map {
+        height: 400px;
+      }
+    }
+    
+    .leaflet-popup-content {
+      font-family: 'Segoe UI', sans-serif;
+    }
+    
+    .popup-title {
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 8px;
+    }
+    
+    .popup-info {
+      font-size: 0.9em;
+      line-height: 1.6;
+    }
+    
+    .popup-info strong {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏥 Mapa de UBS - Santa Inês MA</h1>
+      <p>Clique nos marcadores para ver informações das Unidades Básicas de Saúde</p>
+    </div>
+    
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <div class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-number" id="ubsCount">-</div>
+        <div class="stat-label">UBS Cadastradas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="locationCount">-</div>
+        <div class="stat-label">Unidades Localizadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="capTotal">-</div>
+        <div class="stat-label">Capacidade Total</div>
+      </div>
+    </div>
+    
+    <div class="content">
+      <div id="map" class="loading">Carregando mapa...</div>
+      <div class="sidebar">
+        <h3>UBS Próximas</h3>
+        <div id="ubsList" style="text-align: center; color: #999;">Carregando...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+    let map = null;
+    let markers = {};
+    const ubsData = [];
+    
+    async function loadUBS() {
+      try {
+        const response = await fetch('/api/ubs');
+        const result = await response.json();
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Erro ao carregar UBS');
+        }
+        
+        return result.data.items || [];
+      } catch (error) {
+        console.error('Erro:', error);
+        showError(error.message);
+        return [];
+      }
+    }
+    
+    function showError(message) {
+      const errorDiv = document.getElementById('error');
+      errorDiv.textContent = '❌ ' + message;
+      errorDiv.style.display = 'block';
+    }
+    
+    function initMap() {
+      // Centro de Santa Inês, MA
+      const santaInesCenter = [-2.8839, -45.3919];
+      
+      map = L.map('map').setView(santaInesCenter, 13);
+      
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(map);
+    }
+    
+    function addMarkers(ubsList) {
+      ubsList.forEach((ubs) => {
+        const marker = L.marker(
+          [ubs.latitude, ubs.longitude],
+          {
+            icon: L.divIcon({
+              className: 'custom-marker',
+              html: `<div style="background-color: #667eea; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">🏥</div>`,
+              iconSize: [30, 30],
+              iconAnchor: [15, 15]
+            })
+          }
+        );
+        
+        const popup = `
+          <div class="popup-title">${ubs.name}</div>
+          <div class="popup-info">
+            <strong>Bairro:</strong> ${ubs.district || 'N/A'}<br>
+            <strong>Endereço:</strong> ${ubs.address || 'N/A'}<br>
+            <strong>Telefone:</strong> ${ubs.phone || 'N/A'}<br>
+            <strong>Email:</strong> ${ubs.email || 'N/A'}<br>
+            <strong>Capacidade:</strong> ${ubs.capacity} pessoas
+          </div>
+        `;
+        
+        marker.bindPopup(popup);
+        marker.addTo(map);
+        markers[ubs.id] = marker;
+      });
+    }
+    
+    function updateStats(ubsList) {
+      const totalCapacity = ubsList.reduce((sum, ubs) => sum + (ubs.capacity || 0), 0);
+      
+      document.getElementById('ubsCount').textContent = ubsList.length;
+      document.getElementById('locationCount').textContent = ubsList.length;
+      document.getElementById('capTotal').textContent = totalCapacity;
+    }
+    
+    function updateSidebar(ubsList) {
+      const ubsList_el = document.getElementById('ubsList');
+      
+      if (ubsList.length === 0) {
+        ubsList_el.innerHTML = '<p style="color: #999;">Nenhuma UBS cadastrada</p>';
+        return;
+      }
+      
+      ubsList_el.innerHTML = ubsList.map(ubs => `
+        <div class="ubs-item" onclick="focusMarker(${ubs.id})">
+          <div class="ubs-name">${ubs.name}</div>
+          <div class="ubs-district">${ubs.district || 'Santa Inês'}</div>
+        </div>
+      `).join('');
+    }
+    
+    function focusMarker(ubsId) {
+      const marker = markers[ubsId];
+      if (marker) {
+        map.setView(marker.getLatLng(), 15);
+        marker.openPopup();
+        
+        // Highlight active item
+        document.querySelectorAll('.ubs-item').forEach(item => item.classList.remove('active'));
+        event.target.closest('.ubs-item').classList.add('active');
+      }
+    }
+    
+    async function init() {
+      initMap();
+      const ubs = await loadUBS();
+      
+      if (ubs.length > 0) {
+        addMarkers(ubs);
+        updateStats(ubs);
+        updateSidebar(ubs);
+      } else {
+        showError('Nenhuma UBS encontrada. Verifique a conexão com o servidor.');
+      }
+    }
+    
+    // Aguardar o DOM estar pronto
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>

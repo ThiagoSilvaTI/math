@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta&Saúde | Painel</title>
+  <link rel="stylesheet" href="css/painel.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <a class="brand" href="inicio.html">
+        <img src="assets/av.jpeg" alt="" />
+        <span>Conecta&Saúde</span>
+      </a>
+      <div class="user-chip">
+        <strong id="userName">—</strong>
+        <span id="userRole">—</span>
+      </div>
+      <button class="secondary-button" id="logoutButton" type="button">Sair</button>
+    </header>
+
+    <section class="panel atendente-panel" id="atendentePanel" hidden>
+      <h1>Painel do Atendente</h1>
+      <p class="subtitle">Chame senhas e acompanhe a operação da unidade.</p>
+      <div class="cards">
+        <article class="card highlight">
+          <span>Próxima senha</span>
+          <strong id="calledTicket">—</strong>
+          <button class="primary-button" id="callNextButton" type="button">Chamar próxima senha</button>
+        </article>
+        <article class="card">
+          <span>Vacinas disponíveis</span>
+          <strong id="vaccineDoses">—</strong>
+          <small id="vaccineTypes">—</small>
+        </article>
+        <article class="card">
+          <span>Tempo de espera</span>
+          <strong id="waitTime">—</strong>
+          <small id="queueCounts">—</small>
+        </article>
+      </div>
+      <article class="card wide">
+        <h2>Profissionais disponíveis</h2>
+        <div class="staff-grid">
+          <div>
+            <h3>Médicos</h3>
+            <ul id="availableMedicos" class="list"></ul>
+          </div>
+          <div>
+            <h3>Enfermeiros</h3>
+            <ul id="availableEnfermeiros" class="list"></ul>
+          </div>
+        </div>
+      </article>
+      <p class="message" id="atendenteMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="panel medico-panel" id="medicoPanel" hidden>
+      <h1>Painel do Médico</h1>
+      <p class="subtitle">Informe se você está disponível para atendimento.</p>
+      <article class="card availability-card">
+        <span>Status atual</span>
+        <strong id="availabilityStatus">—</strong>
+        <div class="toggle-row">
+          <button class="primary-button" id="setAvailableButton" type="button">Estou disponível</button>
+          <button class="secondary-button" id="setUnavailableButton" type="button">Indisponível</button>
+        </div>
+      </article>
+      <p class="message" id="medicoMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="panel enfermeiro-panel" id="enfermeiroPanel" hidden>
+      <h1>Painel do Enfermeiro</h1>
+      <p class="subtitle">Vacinas com estoque disponível para aplicação.</p>
+      <article class="card wide">
+        <ul id="vaccineNamesList" class="list vaccines-list"></ul>
+      </article>
+      <div class="toggle-row">
+        <button class="secondary-button" id="enfermeiroAvailableButton" type="button">Marcar disponível</button>
+        <button class="secondary-button" id="enfermeiroUnavailableButton" type="button">Marcar indisponível</button>
+      </div>
+      <p class="message" id="enfermeiroMessage" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/painel.js"></script>
+</body>
+</html>

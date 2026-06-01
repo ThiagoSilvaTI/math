@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Cliente | Conecta&Saúde</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+      padding: 40px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+      color: #333;
+      font-size: 1.8em;
+      margin-bottom: 5px;
+    }
+
+    .login-header p {
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #e0e0e0;
+      margin-bottom: 30px;
+    }
+
+    .tab-button {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: #999;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-button.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 0.95em;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #c62828;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 0.9em;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h1>🏥 Conecta&Saúde</h1>
+      <p>Acesso do Paciente</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-button active" onclick="switchTab('login')">Login</button>
+      <button class="tab-button" onclick="switchTab('register')">Cadastro</button>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- Aba de Login -->
+    <div id="login-tab">
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="info-box">
+          💡 Use seu CPF ou Cartão SUS para entrar no sistema
+        </div>
+
+        <div class="form-group">
+          <label for="loginDocument">CPF ou Cartão SUS</label>
+          <input 
+            type="text" 
+            id="loginDocument" 
+            placeholder="123.456.789-00" 
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            placeholder="Digite sua senha" 
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+    </div>
+
+    <!-- Aba de Cadastro -->
+    <div id="register-tab" class="hidden">
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="info-box">
+          ℹ️ Preencha seus dados para criar uma conta
+        </div>
+
+        <div class="form-group">
+          <label for="registerName">Nome completo *</label>
+          <input 
+            type="text" 
+            id="registerName" 
+            placeholder="Seu nome" 
+            required
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerDocument">CPF ou Cartão SUS *</label>
+          <input 
+            type="text" 
+            id="registerDocument" 
+            placeholder="123.456.789-00" 
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            placeholder="seu@email.com"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerPhone">Telefone</label>
+          <input 
+            type="tel" 
+            id="registerPhone" 
+            placeholder="(98) 99999-8888"
+            autocomplete="tel"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Senha * (mínimo 6 caracteres)</label>
+          <input 
+            type="password" 
+            id="registerPassword" 
+            placeholder="Digite uma senha segura" 
+            required
+            autocomplete="new-password"
+            minlength="6"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword2">Confirmar Senha *</label>
+          <input 
+            type="password" 
+            id="registerPassword2" 
+            placeholder="Confirme sua senha" 
+            required
+            autocomplete="new-password"
+            minlength="6"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Criar Conta</button>
+      </form>
+    </div>
+
+    <div class="link">
+      <a href="inicio.html">← Voltar à página inicial</a>
+    </div>
+  </div>
+
+  <script src="js/token.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.getElementById('login-tab').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-tab').classList.toggle('hidden', tab !== 'register');
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('message').textContent = '';
+    }
+
+    function showMessage(message, type = 'info') {
+      const msgDiv = document.getElementById('message');
+      msgDiv.textContent = message;
+      msgDiv.className = `message ${type}`;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      
+      const cpf = document.getElementById('loginDocument').value.replace(/\D/g, '');
+      const password = document.getElementById('loginPassword').value;
+
+      if (cpf.length < 8) {
+        showMessage('Documento deve conter CPF ou Cartão SUS válido', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Senha deve ter pelo menos 6 caracteres', 'error');
+        return;
+      }
+
+      try {
+        showMessage('Autenticando...', 'info');
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ document: cpf, password })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.error || 'Erro ao fazer login', 'error');
+          return;
+        }
+
+        const { token, user, requiresVerification } = result.data;
+        if (requiresVerification) {
+          showMessage('Use o login de profissional para este perfil.', 'error');
+          return;
+        }
+        ConectaAuth.save(token, user);
+        showMessage('Login bem-sucedido! Redirecionando...', 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'painel-cliente.html';
+        }, 1500);
+      } catch (error) {
+        showMessage('Erro de conexão: ' + error.message, 'error');
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('registerName').value.trim();
+      const cpf = document.getElementById('registerDocument').value.replace(/\D/g, '');
+      const email = document.getElementById('registerEmail').value.trim();
+      const phone = document.getElementById('registerPhone').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const password2 = document.getElementById('registerPassword2').value;
+
+      if (cpf.length < 8) {
+        showMessage('Documento deve conter CPF ou Cartão SUS válido', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Senha deve ter pelo menos 6 caracteres', 'error');
+        return;
+      }
+
+      if (password !== password2) {
+        showMessage('As senhas não correspondem', 'error');
+        return;
+      }
+
+      try {
+        showMessage('Criando conta...', 'info');
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            document: cpf,
+            password,
+            email: email || null,
+            phone: phone || null
+          })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.error || 'Erro ao criar conta', 'error');
+          return;
+        }
+
+        const { token, user } = result.data;
+        ConectaAuth.save(token, user);
+        showMessage('Conta criada com sucesso! Redirecionando...', 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'painel-cliente.html';
+        }, 1500);
+      } catch (error) {
+        showMessage('Erro de conexão: ' + error.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>
